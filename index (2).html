@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>FocusRoom - Premium Dashboard</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body class="theme-default">
+        <div class="app-container">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>FocusRoom</span>
+                    </div>
+
+                    <button class="sidebar-close" id="sidebar-close" aria-label="Close Sidebar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <a href="#" class="sidebar-item active" data-view="home" id="nav-home">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="sidebar-item" data-view="planner" id="nav-planner">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Planner</span>
+                    </a>
+                    <a href="#" class="sidebar-item" data-view="habits" id="nav-habits">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Habit Tracker</span>
+                    </a>
+                    <a href="#" class="sidebar-item" data-view="analytics" id="nav-analytics">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#" class="sidebar-item" data-view="notes" id="nav-notes">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Notes</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a href="#" class="sidebar-item logout-trigger" id="nav-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <div class="main-wrapper">
+                <nav class="navbar">
+                    <div class="navbar-left">
+                        <button
+                            class="sidebar-toggle"
+                            id="sidebar-toggle"
+                            aria-label="Toggle Sidebar"
+                        >
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                        <h1 class="view-title" id="view-title">Dashboard</h1>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input
+                            type="text"
+                            id="global-search"
+                            placeholder="Search tasks, habits, themes..."
+                        />
+                    </div>
+                    <div class="nav-actions">
+                        <div class="coin-badge" id="coin-badge" title="Earned Focus Credits">
+                            <i class="fa-solid fa-coins gold-coin"></i>
+                            <span id="nav-coin-count">100</span>
+                        </div>
+
+                        <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+                            <i class="fa-solid fa-bell"></i>
+                        </button>
+                        <div class="user-profile">
+                            <img
+                                src="https://ui-avatars.com/api/?name=User&background=8a2be2&color=fff&rounded=true"
+                                alt="User Profile"
+                                id="profile-avatar"
+                            />
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="content-container">
+                    <div class="view-content active" id="view-home">
+                        <div id="dashboard-status-panel" class="status-panel-container"></div>
+
+                        <main class="dashboard">
+                            <section class="card daily-planner">
+                                <h2><i class="fa-solid fa-list-check"></i> Daily Planner</h2>
+                                <div class="task-input">
+                                    <input
+                                        type="text"
+                                        id="new-task"
+                                        placeholder="Add a new task..."
+                                    />
+                                    <button id="add-task-btn" aria-label="Add Task">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+                                <ul class="task-list" id="task-list"></ul>
+                            </section>
+
+                            <section class="card focus-timer">
+                                <h2><i class="fa-solid fa-clock"></i> Focus Timer</h2>
+                                <div class="timer-display">
+                                    <svg class="progress-ring" width="200" height="200">
+                                        <circle
+                                            class="progress-ring__circle-bg"
+                                            stroke="rgba(255,255,255,0.05)"
+                                            stroke-width="8"
+                                            fill="transparent"
+                                            r="90"
+                                            cx="100"
+                                            cy="100"
+                                        />
+                                        <circle
+                                            class="progress-ring__circle"
+                                            stroke="url(#gradient)"
+                                            stroke-width="8"
+                                            fill="transparent"
+                                            r="90"
+                                            cx="100"
+                                            cy="100"
+                                        />
+                                        <defs>
+                                            <linearGradient
+                                                id="gradient"
+                                                x1="0%"
+                                                y1="0%"
+                                                x2="100%"
+                                                y2="0%"
+                                            >
+                                                <stop offset="0%" stop-color="var(--accent-1)" />
+                                                <stop offset="100%" stop-color="var(--accent-2)" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="time" id="time">25:00</div>
+                                </div>
+                                <div class="timer-controls">
+                                    <button id="start-timer" class="primary-btn">
+                                        Start Focus
+                                    </button>
+                                    <button
+                                        id="reset-timer"
+                                        class="secondary-btn"
+                                        aria-label="Reset Timer"
+                                    >
+                                        <i class="fa-solid fa-rotate-right"></i>
+                                    </button>
+                                </div>
+                            </section>
+
+                            <section class="card weekly-score">
+                                <h2><i class="fa-solid fa-star"></i> Weekly Score</h2>
+                                <div class="score-display">
+                                    <div class="score-value" id="home-weekly-score">
+                                        85<span>%</span>
+                                    </div>
+                                    <p>
+                                        Productivity Level:
+                                        <strong id="home-score-evaluation">Excellent</strong>
+                                    </p>
+                                </div>
+                                <div class="score-stats">
+                                    <div class="stat">
+                                        <span>Tasks Done</span>
+                                        <strong>24</strong>
+                                    </div>
+                                    <div class="stat">
+                                        <span>Focus Hours</span>
+                                        <strong>12.5</strong>
+                                    </div>
+                                    <div class="stat">
+                                        <span>Streak</span>
+                                        <strong>5 Days</strong>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="card progress-graph">
+                                <h2><i class="fa-solid fa-chart-line"></i> Progress Overview</h2>
+                                <div class="bar-chart">
+                                    <div class="bar-container">
+                                        <div class="bar" style="--target-height: 40%">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span class="day">Mon</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="--target-height: 70%">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span class="day">Tue</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="--target-height: 85%">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span class="day">Wed</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="--target-height: 60%">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span class="day">Thu</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="--target-height: 90%">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span class="day">Fri</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="--target-height: 30%">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span class="day">Sat</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <div class="bar" style="--target-height: 50%">
+                                            <div class="bar-fill"></div>
+                                        </div>
+                                        <span class="day">Sun</span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="card rewards-shop">
+                                <h2><i class="fa-solid fa-store"></i> Focus Shop</h2>
+                                <p class="shop-desc">
+                                    Exchange earned focus credits for premium dashboard visual
+                                    skins!
+                                </p>
+                                <div class="shop-items" id="shop-items-container"></div>
+                            </section>
+                        </main>
+                    </div>
+
+                    <div class="view-content" id="view-planner">
+                        <div class="planner-layout">
+                            <div class="planner-header-panel">
+                                <div class="planner-stats-bar">
+                                    <div class="p-stat">
+                                        <span class="p-stat-label">Total Tasks</span>
+                                        <span class="p-stat-val" id="exp-total-tasks">0</span>
+                                    </div>
+                                    <div class="p-stat">
+                                        <span class="p-stat-label">Completed</span>
+                                        <span class="p-stat-val" id="exp-completed-tasks">0</span>
+                                    </div>
+                                    <div class="p-stat">
+                                        <span class="p-stat-label">Completion Rate</span>
+                                        <span class="p-stat-val" id="exp-rate-tasks">0%</span>
+                                    </div>
+                                </div>
+                                <div class="planner-progress-wrapper">
+                                    <div class="planner-progress-bar">
+                                        <div
+                                            class="planner-progress-fill"
+                                            id="exp-progress-fill"
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="planner-grid">
+                                <div class="card add-task-card">
+                                    <h3><i class="fa-solid fa-plus"></i> Add New Task</h3>
+                                    <div class="task-form">
+                                        <div class="form-group">
+                                            <label for="exp-task-text">Task Name</label>
+                                            <input
+                                                type="text"
+                                                id="exp-task-text"
+                                                placeholder="What needs to be done?"
+                                            />
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="exp-task-priority">Priority</label>
+                                                <select id="exp-task-priority">
+                                                    <option value="low">🟢 Low Priority</option>
+                                                    <option value="medium" selected>
+                                                        🟡 Medium Priority
+                                                    </option>
+                                                    <option value="high">🔴 High Priority</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exp-task-time"
+                                                    >Due Time (Optional)</label
+                                                >
+                                                <input type="time" id="exp-task-time" />
+                                            </div>
+                                        </div>
+                                        <button class="primary-btn" id="exp-add-task-btn">
+                                            <i class="fa-solid fa-plus"></i> Create Task
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card task-list-card">
+                                    <div class="task-list-header">
+                                        <div class="task-filters">
+                                            <button class="filter-tab active" data-filter="all">
+                                                All
+                                            </button>
+                                            <button class="filter-tab" data-filter="active">
+                                                Active
+                                            </button>
+                                            <button class="filter-tab" data-filter="completed">
+                                                Completed
+                                            </button>
+                                        </div>
+                                        <button class="text-btn" id="clear-completed-btn">
+                                            <i class="fa-solid fa-broom"></i> Clear Completed
+                                        </button>
+                                    </div>
+                                    <ul class="task-list-expanded" id="expanded-task-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="view-content" id="view-habits">
+                        <div class="habits-layout">
+                            <div class="habits-header">
+                                <div class="habits-summary-cards">
+                                    <div class="habit-summary-card">
+                                        <i class="fa-solid fa-fire"></i>
+                                        <div class="h-sum-info">
+                                            <span>Active Habits</span>
+                                            <strong id="active-habits-count">0</strong>
+                                        </div>
+                                    </div>
+                                    <div class="habit-summary-card">
+                                        <i class="fa-solid fa-award"></i>
+                                        <div class="h-sum-info">
+                                            <span>Best Streak</span>
+                                            <strong id="best-streak-count">0 Days</strong>
+                                        </div>
+                                    </div>
+                                    <div class="habit-summary-card">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <div class="h-sum-info">
+                                            <span>Completed Today</span>
+                                            <strong id="habits-today-count">0/0</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="habits-grid">
+                                <div class="card new-habit-card">
+                                    <h3><i class="fa-solid fa-plus"></i> Start a Habit</h3>
+                                    <div class="habit-form">
+                                        <div class="form-group">
+                                            <label for="habit-name">Habit Name</label>
+                                            <input
+                                                type="text"
+                                                id="habit-name"
+                                                placeholder="e.g. Read, Workout, Meditate..."
+                                            />
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="habit-category">Category</label>
+                                                <select id="habit-category">
+                                                    <option value="health">
+                                                        💪 Fitness & Health
+                                                    </option>
+                                                    <option value="mind">🧘 Mind & Soul</option>
+                                                    <option value="work">💼 Work & Learning</option>
+                                                    <option value="routine">
+                                                        ⏰ Daily Routine
+                                                    </option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="habit-target">Weekly Target</label>
+                                                <select id="habit-target">
+                                                    <option value="7">7 Days / Week</option>
+                                                    <option value="5">5 Days / Week</option>
+                                                    <option value="3">3 Days / Week</option>
+                                                    <option value="1">1 Day / Week</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <button class="primary-btn" id="add-habit-btn">
+                                            <i class="fa-solid fa-plus"></i> Add Habit
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card habits-list-card">
+                                    <div class="habits-list-header">
+                                        <h3>Weekly Tracker</h3>
+                                        <span class="date-today-label" id="date-today-label"
+                                            >Today</span
+                                        >
+                                    </div>
+                                    <div class="habits-list" id="habits-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="view-content" id="view-analytics">
+                        <div class="analytics-layout">
+                            <div class="analytics-grid-top">
+                                <div class="card analytic-kpi">
+                                    <div class="kpi-header">
+                                        <span class="kpi-title">Focus Time</span>
+                                        <i class="fa-solid fa-clock focus-color"></i>
+                                    </div>
+                                    <strong class="kpi-value" id="analytic-focus-time"
+                                        >12.5 hrs</strong
+                                    >
+                                    <span class="kpi-trend positive"
+                                        ><i class="fa-solid fa-arrow-trend-up"></i> +15% vs Last
+                                        Week</span
+                                    >
+                                </div>
+                                <div class="card analytic-kpi">
+                                    <div class="kpi-header">
+                                        <span class="kpi-title">Tasks Completed</span>
+                                        <i class="fa-solid fa-circle-check task-color"></i>
+                                    </div>
+                                    <strong class="kpi-value" id="analytic-tasks-done">24</strong>
+                                    <span class="kpi-trend positive"
+                                        ><i class="fa-solid fa-arrow-trend-up"></i> +8% vs Last
+                                        Week</span
+                                    >
+                                </div>
+                                <div class="card analytic-kpi">
+                                    <div class="kpi-header">
+                                        <span class="kpi-title">Habit Consistency</span>
+                                        <i class="fa-solid fa-calendar-check habit-color"></i>
+                                    </div>
+                                    <strong class="kpi-value" id="analytic-habit-consistency"
+                                        >88%</strong
+                                    >
+                                    <span class="kpi-trend positive"
+                                        ><i class="fa-solid fa-arrow-trend-up"></i> +5% vs Last
+                                        Week</span
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="analytics-grid-middle">
+                                <div class="card chart-large-card">
+                                    <h3>Focus Hours Analytics</h3>
+                                    <div class="analytics-chart-container">
+                                        <div class="analytics-bar-chart" id="analytics-bar-chart">
+                                            <div class="chart-bar-wrapper">
+                                                <div class="chart-bar-fill" style="height: 50%">
+                                                    <span class="chart-bar-tooltip">2.0 hrs</span>
+                                                </div>
+                                                <span class="chart-bar-label">Mon</span>
+                                            </div>
+                                            <div class="chart-bar-wrapper">
+                                                <div class="chart-bar-fill" style="height: 75%">
+                                                    <span class="chart-bar-tooltip">3.5 hrs</span>
+                                                </div>
+                                                <span class="chart-bar-label">Tue</span>
+                                            </div>
+                                            <div class="chart-bar-wrapper">
+                                                <div class="chart-bar-fill" style="height: 90%">
+                                                    <span class="chart-bar-tooltip">4.2 hrs</span>
+                                                </div>
+                                                <span class="chart-bar-label">Wed</span>
+                                            </div>
+                                            <div class="chart-bar-wrapper">
+                                                <div class="chart-bar-fill" style="height: 60%">
+                                                    <span class="chart-bar-tooltip">2.8 hrs</span>
+                                                </div>
+                                                <span class="chart-bar-label">Thu</span>
+                                            </div>
+                                            <div class="chart-bar-wrapper">
+                                                <div class="chart-bar-fill" style="height: 95%">
+                                                    <span class="chart-bar-tooltip">4.5 hrs</span>
+                                                </div>
+                                                <span class="chart-bar-label">Fri</span>
+                                            </div>
+                                            <div class="chart-bar-wrapper">
+                                                <div class="chart-bar-fill" style="height: 35%">
+                                                    <span class="chart-bar-tooltip">1.5 hrs</span>
+                                                </div>
+                                                <span class="chart-bar-label">Sat</span>
+                                            </div>
+                                            <div class="chart-bar-wrapper">
+                                                <div class="chart-bar-fill" style="height: 55%">
+                                                    <span class="chart-bar-tooltip">2.5 hrs</span>
+                                                </div>
+                                                <span class="chart-bar-label">Sun</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card insights-card">
+                                    <h3>Productivity Insights</h3>
+                                    <div class="insights-list">
+                                        <div class="insight-item">
+                                            <i class="fa-solid fa-bolt insight-icon-yellow"></i>
+                                            <div class="insight-content">
+                                                <strong>Peak Focus Day</strong>
+                                                <p>
+                                                    Wednesday is your most active day this week,
+                                                    averaging 4.2 hours of focus.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="insight-item">
+                                            <i
+                                                class="fa-solid fa-circle-check insight-icon-green"
+                                            ></i>
+                                            <div class="insight-content">
+                                                <strong>Task Execution</strong>
+                                                <p>
+                                                    You have a 100% completion rate for High
+                                                    Priority tasks. Keep it up!
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="insight-item">
+                                            <i class="fa-solid fa-fire insight-icon-pink"></i>
+                                            <div class="insight-content">
+                                                <strong>Habit Master</strong>
+                                                <p>
+                                                    Your "Meditation" habit is on a 5-day streak.
+                                                    Doing this early helps your focus.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="view-content" id="view-notes">
+                        <div class="notes-layout">
+                            <div class="notes-sidebar-panel">
+                                <button class="primary-btn" id="add-new-note-btn">
+                                    <i class="fa-solid fa-plus"></i> New Note
+                                </button>
+                                <ul class="notes-list" id="notes-list-sidebar"></ul>
+                            </div>
+
+                            <div class="card notes-editor-card">
+                                <div class="notes-editor-header">
+                                    <input
+                                        type="text"
+                                        id="note-editor-title"
+                                        placeholder="Note Title..."
+                                    />
+                                    <div class="notes-editor-actions">
+                                        <select id="note-editor-category">
+                                            <option value="personal">📁 Personal</option>
+                                            <option value="work">💼 Work</option>
+                                            <option value="ideas">💡 Ideas</option>
+                                            <option value="study">🎓 Study</option>
+                                        </select>
+                                        <button
+                                            class="delete-btn"
+                                            id="delete-note-btn"
+                                            aria-label="Delete Note"
+                                        >
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <textarea
+                                    id="note-editor-body"
+                                    placeholder="Write your thoughts here..."
+                                ></textarea>
+                                <div class="notes-editor-footer">
+                                    <span id="note-editor-status"
+                                        >All changes saved automatically</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="logout-modal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <h2>Confirm Logout</h2>
+                </div>
+                <p>
+                    Are you sure you want to log out of FocusRoom? This will securely clear active
+                    session states.
+                </p>
+                <div class="modal-actions">
+                    <button class="secondary-btn" id="logout-cancel-btn">Cancel</button>
+                    <button class="primary-btn" id="logout-confirm-btn">Log Out</button>
+                </div>
+                <div class="logout-spinner-container" id="logout-spinner">
+                    <div class="spinner"></div>
+                    <span>Logging out securely...</span>
+                </div>
+            </div>
+        </div>
+
+        <button id="ai-chat-toggle" class="ai-chat-toggle" aria-label="Open AI Assistant">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+
+        <div id="ai-chat-widget" class="ai-chat-widget hidden">
+            <div class="ai-chat-header">
+                <h3><i class="fa-solid fa-sparkles"></i> FocusRoom AI Study Buddy</h3>
+                <button id="ai-chat-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="ai-chat-messages" id="ai-chat-messages">
+                <div class="ai-message bot">
+                    Hi! I'm your AI study assistant. I can help solve questions, summarize notes, or
+                    even scan PDFs to create slides or hand notes. How can I help you today?
+                </div>
+            </div>
+            <div class="ai-chat-input-area">
+                <form id="ai-chat-form">
+                    <input
+                        type="text"
+                        id="ai-chat-input"
+                        placeholder="Ask a question..."
+                        autocomplete="off"
+                    />
+                    <button type="submit" id="ai-chat-submit">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="ai-upload-area">
+                    <label for="ai-pdf-upload" class="ai-upload-btn">
+                        <i class="fa-solid fa-file-pdf"></i> Upload PDF for Notes/Slides
+                    </label>
+                    <input
+                        type="file"
+                        id="ai-pdf-upload"
+                        accept="application/pdf"
+                        style="display: none"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <div
+            id="effects-overlay-container"
+            style="
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 9999;
+            "
+        ></div>
+
+        <script src="script.js"></script>
+    </body>
+</html>

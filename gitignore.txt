@@ -1,0 +1,12 @@
+# Temporary download files
+*.crdownload
+
+# OS system files
+.DS_Store
+Thumbs.db
+
+# Node dependencies
+node_modules/
+
+# Environment variables
+.env
